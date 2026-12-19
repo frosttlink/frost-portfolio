@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 
+export const ENABLE_CUSTOM_CURSOR = false;
+
 const hoverSelector = "a, button, [data-cursor='hover']";
 
 export function CustomCursor() {
@@ -7,6 +9,7 @@ export function CustomCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!ENABLE_CUSTOM_CURSOR) return;
     if (!window.matchMedia("(pointer: fine)").matches) return;
 
     const dotElement = dotRef.current;
@@ -77,6 +80,8 @@ export function CustomCursor() {
       document.body.classList.remove("custom-cursor-active");
     };
   }, []);
+
+  if (!ENABLE_CUSTOM_CURSOR) return null;
 
   return (
     <>
