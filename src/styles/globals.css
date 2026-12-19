@@ -29,6 +29,57 @@ button {
     opacity 160ms ease;
 }
 
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  border-radius: 9999px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition:
+    opacity 160ms ease,
+    width 160ms ease,
+    height 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #fafafa;
+}
+
+.custom-cursor-ring {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(250 250 250 / 45%);
+}
+
+.custom-cursor-dot[data-visible="true"],
+.custom-cursor-ring[data-visible="true"] {
+  opacity: 1;
+}
+
+.custom-cursor-ring[data-hover="true"] {
+  width: 44px;
+  height: 44px;
+  border-color: rgb(250 250 250 / 85%);
+  background-color: rgb(250 250 250 / 5%);
+}
+
+@media (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active a,
+  .custom-cursor-active button,
+  .custom-cursor-active [data-cursor="hover"] {
+    cursor: none;
+  }
+}
+
 ::selection {
   background: #fafafa;
   color: #09090b;
@@ -41,6 +92,11 @@ button {
 
   a,
   button {
+    transition: none;
+  }
+
+  .custom-cursor-dot,
+  .custom-cursor-ring {
     transition: none;
   }
 }

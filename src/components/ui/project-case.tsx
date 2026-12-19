@@ -23,6 +23,7 @@ export function ProjectCase({ project, variant = "grid" }: ProjectCaseProps) {
     <Dialog.Root>
       <Dialog.Trigger asChild>
         <article
+          data-cursor="hover"
           className={`group flex h-full cursor-pointer flex-col rounded-xl border border-zinc-800 bg-zinc-900/20 p-4 transition hover:border-zinc-600 hover:bg-zinc-900/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-100 ${
             isFeatured ? "lg:flex-row lg:gap-6 lg:p-5" : ""
           }`}

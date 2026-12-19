@@ -16,7 +16,10 @@ export function ClassicProjectCase({ project }: ClassicProjectCaseProps) {
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
-        <article className="group cursor-pointer rounded-lg border border-zinc-800 bg-zinc-950 p-4 transition hover:border-zinc-700">
+        <article
+          data-cursor="hover"
+          className="group cursor-pointer rounded-lg border border-zinc-800 bg-zinc-950 p-4 transition hover:border-zinc-700"
+        >
           <div className="mb-4 overflow-hidden rounded-md border border-zinc-800">
             <Image
               unoptimized
