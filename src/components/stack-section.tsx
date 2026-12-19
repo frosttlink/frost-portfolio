@@ -1,5 +1,5 @@
-import { useContext, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
+import { type ReactNode, useContext } from "react";
 import { AccordionContext } from "@/components/stack-accordion";
 
 interface StackSectionProps {
@@ -8,11 +8,7 @@ interface StackSectionProps {
   defaultOpen?: boolean;
 }
 
-export function StackSection({
-  title,
-  children,
-  defaultOpen = false,
-}: StackSectionProps) {
+export function StackSection({ title, children }: StackSectionProps) {
   const context = useContext(AccordionContext);
 
   if (!context) {
@@ -22,10 +18,6 @@ export function StackSection({
   const { openTitle, setOpenTitle } = context;
 
   const open = openTitle === title;
-
-  if (defaultOpen && openTitle === null) {
-    setOpenTitle(title);
-  }
 
   function toggle() {
     setOpenTitle(open ? null : title);

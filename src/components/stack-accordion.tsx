@@ -1,4 +1,4 @@
-import { createContext, useState, type ReactNode } from "react";
+import { createContext, type ReactNode, useState } from "react";
 
 interface AccordionContextType {
   openTitle: string | null;
@@ -10,7 +10,7 @@ export const AccordionContext = createContext<AccordionContextType | null>(
 );
 
 export function StackAccordion({ children }: { children: ReactNode }) {
-  const [openTitle, setOpenTitle] = useState<string | null>(null);
+  const [openTitle, setOpenTitle] = useState<string | null>("Frontend");
 
   return (
     <AccordionContext.Provider value={{ openTitle, setOpenTitle }}>

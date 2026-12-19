@@ -1,22 +1,22 @@
-import { CardStack } from "./card-stack";
 import {
   Atom,
-  Layers,
-  FileCode2,
-  Braces,
-  Wind,
-  Paintbrush,
-  Zap,
-  Server,
-  Network,
-  Boxes,
-  Database,
-  HardDrive,
   Binary,
+  Boxes,
+  Braces,
+  Database,
+  FileCode2,
   GraduationCap,
+  HardDrive,
+  Layers,
+  Network,
+  Paintbrush,
+  Server,
+  Wind,
+  Zap,
 } from "lucide-react";
-import { StackSection } from "./stack-section";
+import { CardStack } from "./card-stack";
 import { StackAccordion } from "./stack-accordion";
+import { StackSection } from "./stack-section";
 
 export function Stacks() {
   return (
